@@ -6,19 +6,19 @@ import os
 import sys
 
 ENTRY = (
-    "Sorry, my downstairs neighbor locked himself out in a towel at 8:55 "
+    "Sorry — my downstairs neighbor locked himself out in a towel at 8:55, "
     "and I got drafted as his emergency pants courier."
 )
 MIN_CHARS = 1
 MAX_CHARS = 120
 
 
-def normalize(text):
+def normalize(text: str) -> str:
     """Collapse whitespace so the entry is guaranteed to be one line."""
     return " ".join(text.split())
 
 
-def validate(text):
+def validate(text: str) -> str:
     """Raise ValueError unless text satisfies the one-line length gate."""
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
